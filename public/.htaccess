@@ -1,0 +1,17 @@
+# File: /PJ/api-php-native1/public/.htaccess
+
+<IfModule mod_rewrite.c>
+    # Aktifkan Rewrite Engine
+    RewriteEngine On
+    
+    # Base URL harus disesuaikan dengan path folder Anda di htdocs!
+    # Anda memiliki folder /PJ/api-php-native1/public
+    RewriteBase /PJ/api-php-native1/public/ 
+
+    # Jika file atau direktori yang diminta ada, gunakan itu
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Jika tidak ada, arahkan semua permintaan ke index.php
+    RewriteRule ^ index.php [L]
+</IfModule>
